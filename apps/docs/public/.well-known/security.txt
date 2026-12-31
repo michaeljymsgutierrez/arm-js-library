@@ -1,0 +1,4 @@
+Contact: https://github.com/michaeljymsgutierrez/arm-js-library/security/advisories/new
+Expires: 2027-11-30T23:59:59.000Z
+Canonical: https://arm-js-library-docs.vercel.app/.well-known/security.txt
+Preferred-Languages: en
