@@ -26,7 +26,7 @@ const Page = observer(() => {
               </p>
               {lastGetResult && (
                 <p>
-                  <b>Last get('attributes.address1'):</b>&nbsp;{lastGetResult}
+                  <b>Last get(&apos;attributes.address1&apos;):</b>&nbsp;{lastGetResult}
                 </p>
               )}
               <p className="flex flex-1 mt-5 gap-2">
