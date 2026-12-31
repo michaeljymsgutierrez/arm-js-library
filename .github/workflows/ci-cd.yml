@@ -31,6 +31,10 @@ jobs:
         working-directory: packages
         run: yarn install
 
+      - name: Lint
+        working-directory: packages
+        run: yarn lint
+
       - name: Build source
         working-directory: packages
         run: yarn build
@@ -42,3 +46,28 @@ jobs:
       - name: Build types
         working-directory: packages
         run: yarn build:dts
+
+  lint-docs:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node: [20]
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: ${{ matrix.node }}
+
+      - name: Install Yarn
+        run: npm install -g yarn
+
+      - name: Install dependencies
+        working-directory: apps/docs
+        run: yarn install
+
+      - name: Lint
+        working-directory: apps/docs
+        run: yarn lint
