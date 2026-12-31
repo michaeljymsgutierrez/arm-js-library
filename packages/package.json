@@ -48,22 +48,22 @@
     "jsdom": "^27.4.0",
     "miragejs": "^0.1.48",
     "typescript": "^5.5.4",
-    "vite": "^7.3.5",
+    "vite": "^7.3.8",
     "vite-plugin-eslint": "^1.8.1",
-    "vitest": "^4.1.0"
+    "vitest": "^4.1.12"
   },
   "dependencies": {
-    "axios": "^1.20.0",
+    "axios": "^1.22.0",
     "lodash": "^4.18.1",
     "md5": "^2.3.0",
     "mobx": "^6.16.1",
-    "qs": "^6.16.0",
+    "qs": "^6.16.1",
     "uuid": "^14.0.1"
   },
   "resolutions": {
-    "vite": "7.3.5",
+    "vite": "7.3.8",
     "form-data": "4.0.6",
-    "markdown-it": "14.3.1",
+    "markdown-it": "14.3.3",
     "handlebars": "4.7.10",
     "js-yaml": "4.3.2",
     "brace-expansion": "1.1.21",
@@ -73,7 +73,8 @@
     "flatted": "3.4.2",
     "vite-plugin-eslint/@rollup/pluginutils/picomatch": "2.3.2",
     "source-map-js": "1.2.2",
-    "miragejs/lodash": "4.18.1"
+    "miragejs/lodash": "4.18.1",
+    "cross-spawn": "7.1.1"
   },
   "packageManager": "yarn@1.22.22+sha512.a6b2f7906b721bba3d67d4aff083df04dad64c399707841b7acf00f6b133b7ac24255f2652fa22ae3534329dc6180534e98d17432037ff6fd140556e2bb3137e"
 }
