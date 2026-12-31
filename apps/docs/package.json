@@ -7,7 +7,7 @@
     "build": "yarn docs:generate && next build --turbopack",
     "postbuild": "pagefind --site .next/server/app --output-path public/_pagefind",
     "start": "next start",
-    "lint": "eslint",
+    "lint": "eslint . --ext .js,.jsx,.mjs,.ts,.tsx",
     "docs:generate": "node scripts/generate-api-reference.mjs"
   },
   "dependencies": {
