@@ -47,8 +47,21 @@ const REPO_URL = 'https://github.com/michaeljymsgutierrez/arm-js-library'
 // cropped to its own bounding box it reads as noticeably lighter/thinner
 // than a solid-silhouette icon like GitHub's - a bold text badge matches
 // the other icons' visual weight better than any monochrome npm glyph does.
+// A pill background gives it the same "this is a control" visual weight as
+// the GitHub icon, instead of reading as loose text floating in the navbar.
 const NpmIcon = () => (
-  <span style={{ fontWeight: 700, fontSize: '1rem', lineHeight: '24px' }}>npm</span>
+  <span
+    style={{
+      display: 'inline-block',
+      fontWeight: 700,
+      fontSize: '0.8125rem',
+      lineHeight: '24px',
+      padding: '0 8px',
+      borderRadius: 6,
+      background: 'rgba(140, 140, 140, 0.15)',
+    }}>
+    npm
+  </span>
 )
 
 const navbar = (
