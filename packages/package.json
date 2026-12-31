@@ -19,6 +19,7 @@
     "build": "vite build",
     "build:watch": "vite build --watch",
     "build:dts": "tsc dist/arm-js-library.js --declaration --allowJs --emitDeclarationOnly --outFile types/index.d.ts --lib esnext --module esnext --skipLibCheck",
+    "lint": "eslint .",
     "test": "vitest run --reporter=verbose",
     "test:watch": "vitest run --reporter=verbose --watch"
   },
