@@ -3,12 +3,11 @@ import { Footer, Layout, Navbar } from 'nextra-theme-docs'
 import { Head, Search } from 'nextra/components'
 import { getPageMap } from 'nextra/page-map'
 import ArmLogo from '@/components/arm-logo'
+import { SITE_URL } from '@/lib/site-url'
 import './globals.css'
 
 export const metadata = {
-  metadataBase: new URL(
-    process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3002',
-  ),
+  metadataBase: new URL(SITE_URL),
   title: {
     default: 'ARM JS Library',
     template: '%s - ARM JS Library',
