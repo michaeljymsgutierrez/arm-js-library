@@ -1,2 +1,26 @@
 @import 'tailwindcss';
 @import 'nextra-theme-docs/style.css';
+
+/*
+ * Phone-width navbar touch targets - nextra-theme-docs renders the GitHub/npm
+ * links and the hamburger as bare 24x24px controls with zero padding. Padding
+ * plus a matching negative margin grows the invisible hit area (24px -> 40px)
+ * without shifting the visible layout. 8px on each side was chosen, not the
+ * nominal 44x44 touch-target minimum's 10px, because these controls sit only
+ * 16px apart (the navbar's flex gap): 10px would make adjacent hit areas
+ * overlap by 4px, so 8px is the largest padding that stays overlap-free.
+ */
+@media (max-width: 767px) {
+  .nextra-navbar nav > a[href^='http'],
+  .nextra-navbar .nextra-hamburger {
+    padding: 8px;
+    margin: -8px;
+  }
+
+  /* Align the navbar's left/right gutter with the content column below it
+     (nextra's own 1.5rem min side padding vs. the article's 1rem). */
+  .nextra-navbar nav {
+    padding-left: max(env(safe-area-inset-left), 1rem);
+    padding-right: max(env(safe-area-inset-right), 1rem);
+  }
+}
