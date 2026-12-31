@@ -1,56 +1,9 @@
-import { readdir, readFile } from 'node:fs/promises'
-import path from 'node:path'
+import { collectContentPages } from '@/lib/content-pages'
 import { SITE_URL } from '@/lib/site-url'
-
-const CONTENT_DIR = path.join(process.cwd(), 'content')
-
-/**
- * Every page's frontmatter here is a flat `key: value` block (see
- * scripts/generate-api-reference.mjs and content/**\/*.mdx) - a tiny line
- * parser avoids pulling in a full YAML engine just for `title`/`description`.
- */
-const parseFrontmatter = (source) => {
-  const match = source.match(/^---\n([\s\S]*?)\n---/)
-  if (!match) return {}
-
-  const data = {}
-  for (const line of match[1].split('\n')) {
-    const lineMatch = line.match(/^(\w+):\s*"?(.*?)"?$/)
-    if (lineMatch) data[lineMatch[1]] = lineMatch[2]
-  }
-  return data
-}
-
-/** Recursively collect every content/**\/*.mdx page's route + frontmatter title/description. */
-const collectPages = async (dir, basePath = '') => {
-  const entries = await readdir(dir, { withFileTypes: true })
-  const pages = []
-
-  for (const entry of entries) {
-    if (entry.name.startsWith('_') || entry.name.startsWith('.')) continue
-
-    const entryPath = path.join(dir, entry.name)
-
-    if (entry.isDirectory()) {
-      pages.push(...(await collectPages(entryPath, `${basePath}/${entry.name}`)))
-      continue
-    }
-
-    if (!entry.name.endsWith('.mdx')) continue
-
-    const slug = entry.name === 'index.mdx' ? '' : `/${entry.name.replace(/\.mdx$/, '')}`
-    const route = `${basePath}${slug}` || '/'
-    const data = parseFrontmatter(await readFile(entryPath, 'utf8'))
-
-    pages.push({ route, title: data.title || route, description: data.description || '' })
-  }
-
-  return pages
-}
 
 /** Per the llms.txt convention (llmstxt.org): H1 + summary, then grouped markdown links. */
 export async function GET() {
-  const pages = await collectPages(CONTENT_DIR)
+  const pages = await collectContentPages()
   const bySection = {
     Documentation: pages.filter((page) => page.route.startsWith('/docs') || page.route === '/docs'),
     'API Reference': pages.filter((page) => page.route.startsWith('/docs/api-reference')),
