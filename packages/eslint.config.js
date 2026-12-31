@@ -1,7 +1,16 @@
 import js from '@eslint/js'
 
 export default [
+  { ignores: ['dist/**'] },
   js.configs.recommended,
+  {
+    files: ['vite.config.js'],
+    languageOptions: {
+      globals: {
+        __dirname: true,
+      },
+    },
+  },
   {
     rules: {
       'no-unused-vars': 'warn',
