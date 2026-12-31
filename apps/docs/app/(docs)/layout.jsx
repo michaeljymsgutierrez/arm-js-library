@@ -28,9 +28,13 @@ export const metadata = {
   openGraph: {
     type: 'website',
     siteName: 'ARM JS Library',
+    // Referenced explicitly - an explicit `openGraph`/`twitter` object here
+    // suppresses Next's file-convention auto-detection of opengraph-image.jsx.
+    images: ['/opengraph-image'],
   },
   twitter: {
     card: 'summary_large_image',
+    images: ['/opengraph-image'],
   },
   alternates: {
     canonical: './',
