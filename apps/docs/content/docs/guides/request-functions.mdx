@@ -119,9 +119,21 @@ ARM.findRecord(
 ```
 
 <Callout type="info">
-  `skipId` (a UUID, usually from `uuidv1()`) forces a request to bypass the cache
-  entirely - useful in tests or anywhere you need to guarantee a fresh fetch rather
-  than a deduplicated one.
+  `skipId` forces a request to bypass the cache entirely - useful in tests or anywhere
+  you need to guarantee a fresh fetch rather than a deduplicated one. You won't reach
+  for it often: the cache (keyed by the full request config) is what you want most of
+  the time, and `reload()` already handles the common "fetch this again" case by
+  passing a fresh `skipId` for you. Pass your own only when you need a *second*,
+  independent fetch of the exact same request right now - for example, a test
+  asserting that two sequential calls both hit the network:
+
+  ```javascript
+  import { v1 as uuidv1 } from 'uuid'
+
+  // Any unique string works - uuidv1() is what ARM itself uses internally
+  // (e.g. reload()) and in its own tests, not a hard requirement.
+  ARM.findRecord('addresses', 2519858, {}, { skipId: uuidv1() })
+  ```
 </Callout>
 
 ## Returned object

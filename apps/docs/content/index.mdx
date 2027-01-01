@@ -27,6 +27,28 @@ loading/error state.
 npm install arm-js-library --save
 ```
 
+<div style={{ margin: '1.5rem 0' }}>
+  <a
+    href="/demo/collection-records/request-retrieve-functions/save"
+    style={{
+      display: 'inline-block',
+      padding: '0.625rem 1.25rem',
+      borderRadius: 8,
+      border: '1px solid rgba(255, 255, 255, 0.4)',
+      background: '#074b7a',
+      color: '#ffffff',
+      fontWeight: 600,
+      textDecoration: 'none',
+    }}>
+    Try it live
+  </a>
+  <div style={{ marginTop: '0.5rem', fontSize: '0.875rem', opacity: 0.75 }}>
+    A real record, reactive get/set, and a save round-trip to the server - running in
+    your browser right now. One of 22 runnable examples - every guide below links to
+    its own.
+  </div>
+</div>
+
 [Get started](/docs/getting-started) · [API reference](/docs/api-reference) · [Guides](/docs/guides/request-functions)
 
 ## Core functionalities
@@ -34,7 +56,7 @@ npm install arm-js-library --save
 - **Centralized data storage** - every fetched record lands in a named collection, acting as a single source of truth for that resource across your app.
 - **API interactions** - one consistent set of methods (`query`, `queryRecord`, `findAll`, `findRecord`) covers the common read patterns; `ajax` drops down to raw Axios when you need it.
 - **Request deduplication** - every request is hashed from its full config; a matching in-flight or resolved request is reused instead of re-fetched, unless you explicitly bypass it with `skipId`.
-- **Reactive records** - collections are MobX `observable` arrays, so bound components re-render automatically when a record's data changes, loads, or errors.
+- **Reactive records** - collections are MobX `observable` arrays, so bound components re-render automatically when a record's data changes, loads, or errors. MobX ships as a direct dependency of `arm-js-library` itself - nothing extra to install for this; add `mobx-react` only if your app renders with React, to get its `observer()` wrapper (see [Getting Started](/docs/getting-started)).
 - **Root scope** - a small global key/value store for state that doesn't belong to any one collection.
 
 ## Key features
@@ -42,7 +64,7 @@ npm install arm-js-library --save
 - **Record lifecycle** - `get`/`set`/`setProperties` for reads and writes, `save`/`reload`/`destroyRecord` for server round-trips, `rollbackAttributes` to discard local edits - injected onto every record automatically.
 - **Dirty tracking** - every `set` call runs a deep-equality check against the record's last-synced state to keep `isDirty`/`isPristine` accurate, with no manual bookkeeping.
 - **`autoResolve` flag** - request methods return a reactive, bindable object by default; pass `autoResolve: false` for the raw Axios `Promise` instead, when you'd rather `await` and manage loading state yourself.
-- **JSON:API-friendly** - understands `included` payloads and relationship data out of the box via `setPayloadIncludeReference` and `record.getCollection()`.
+- **JSON:API-friendly** - when a response embeds related records in its `included` array (the JSON:API spec's way of avoiding N+1 requests - e.g. an address response that also includes its user), ARM resolves those back to their own collections automatically via `setPayloadIncludeReference` and `record.getCollection()`. See [Configuration](/docs/configuration).
 - **Utility belt** - `findBy`, `filterBy`, `groupBy`, `sortBy`, `sumBy`, and the rest of a small Lodash-backed helper set, usable on any array - not just ARM collections.
 
 ## Benefits
@@ -51,3 +73,37 @@ Centralizing data access removes the usual pile of duplicated `useState`/`useEff
 boilerplate: components read and write through the same collection, caching and
 deduplication happen for free, and the dirty/pristine/loading state that's normally
 hand-rolled per component comes attached to every record already.
+
+**Without ARM** - every component that needs a record re-implements the same fetch/loading/dirty lifecycle from scratch:
+
+```javascript
+function AddressForm({ id }) {
+  const [address, setAddress] = useState(null)
+  const [isLoading, setIsLoading] = useState(true)
+  const [isDirty, setIsDirty] = useState(false)
+
+  useEffect(() => {
+    setIsLoading(true)
+    axios.get(`/api/v1/addresses/${id}`).then((response) => {
+      setAddress(response.data)
+      setIsLoading(false)
+    })
+  }, [id])
+
+  const handleChange = (value) => {
+    setAddress({ ...address, address1: value })
+    setIsDirty(true)
+  }
+
+  // save(), reload(), and the deep-equality dirty check are still left to write,
+  // per component, every time.
+}
+```
+
+**With ARM** - the same lifecycle comes attached to every record, for every component, already built:
+
+```javascript
+const { isLoading, data: address } = ARM.findRecord('addresses', id)
+// address.get('attributes.address1'), address.set(...), address.save(),
+// address.isDirty - all already there, no useState/useEffect required.
+```
