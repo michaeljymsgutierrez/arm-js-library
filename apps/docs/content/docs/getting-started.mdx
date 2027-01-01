@@ -13,12 +13,21 @@ import { Steps, Callout } from 'nextra/components'
 npm install arm-js-library --save
 ```
 
-ARM is built on [MobX](https://mobx.js.org) for its reactive collections. If your app
-renders with React, also install `mobx-react` so components can `observer()` ARM's data:
+ARM is built on [MobX](https://mobx.js.org) for its reactive collections - it ships as
+a direct dependency of `arm-js-library` itself, so the `npm install` above already
+brought it in; there's nothing extra to add or learn just to use ARM. If your app
+renders with React, install `mobx-react` too, so components can `observer()` ARM's data:
 
 ```bash
 npm install mobx-react --save
 ```
+
+MobX's reactivity isn't React-specific - `mobx-react` is only needed for its
+`observer()` wrapper. MobX's own officially-maintained binding is for React; other
+frameworks have community-maintained integrations of varying freshness, so check one's
+current state before picking it. The one thing that always works, everywhere, is
+subscribing to ARM's collections directly through MobX's own `autorun`/`reaction` -
+no framework binding required.
 
 ## Initialization
 
